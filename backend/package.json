@@ -1,0 +1,20 @@
+{
+  "name": "pcb-defect-detection-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Express + ONNX Runtime backend for AI-powered PCB defect detection",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "dependencies": {
+    "@techstark/opencv-js": "^5.0.0-release.1",
+    "cors": "^2.8.6",
+    "express": "^5.3.0",
+    "mongoose": "^9.13.7",
+    "multer": "^2.5.0",
+    "onnxruntime-node": "^1.31.1",
+    "sharp": "^0.35.6"
+  }
+}

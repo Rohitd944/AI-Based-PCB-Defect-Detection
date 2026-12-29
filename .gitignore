@@ -1,0 +1,29 @@
+# Node dependencies and build output
+node_modules/
+dist/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Local history log (inspections are written here when MONGODB_URI is unset)
+backend/history.jsonl
+
+# Runtime-generated uploads, results and reference cache
+backend/uploads/*
+!backend/uploads/.gitkeep
+backend/results/*
+!backend/results/.gitkeep
+backend/references/*
+!backend/references/.gitkeep
+
+# Python / training leftovers (not part of the app)
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.pt
+runs/
+dataset*/
+*.log
