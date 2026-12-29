@@ -1,31 +1,32 @@
 # PCB Defect Detection
 
-AI-powered PCB quality inspection. Upload a board photo (or capture one with the camera) and a fine-tuned YOLOv8n model finds manufacturing defects, draws bounding boxes, and exports an annotated image plus a PDF report. A hybrid mode compares a testing board with a known-good reference to confirm each defect.
+I built this as a web app to check PCB photos for manufacturing defects. You upload a board image (or capture one with the webcam), the model marks the defects it finds, and you can download the marked image or a PDF report. There is also a comparison mode where you upload a known-good board with the test board, and the app checks whether each detection is an actual visible change.
 
 ## Screenshots
 
-| Home | 
-|---|
-| ![Home](screenshots/dashboard-home.png) | 
-| Detection results |
-|---|
-| ![Detection results](screenshots/detection-results.png) |
+**Home**
+
+![Home](screenshots/dashboard-home.png)
+
+**Detection results**
+
+![Detection results](screenshots/detection-results.png)
 
 ## What it does
 
-- **Single Image (YOLO)** — upload JPG/JPEG/PNG or use the webcam; adjust confidence with Sensitive / Balanced / Strict presets, then click **Analyze PCB**.
-- **Reference Compare (HYBRID)** — upload a known-good board and a testing board; ORB/RANSAC alignment + SSIM difference verify each YOLO detection and return a **PASS / FAIL / REVIEW** verdict.
-- Detects six classes: Open Circuit, Short Circuit, Mouse Bite, Spur, Spurious Copper, Missing Hole.
-- Shows an annotated image, detection list, confidence scores and summary, with PDF report and image download.
-- Every inspection is saved to the history log (`GET /history`), backed by MongoDB when `MONGODB_URI` is set and a local JSON log otherwise.
+- **Single image:** upload a JPG/PNG or use the camera, set the confidence with the slider (or the Sensitive / Balanced / Strict buttons), then click **Analyze PCB**.
+- **Compare with a reference:** upload a known-good board and a testing board. The app aligns both images (ORB + RANSAC), compares them (SSIM + pixel difference), and gives a **PASS / FAIL / REVIEW** verdict.
+- It looks for 6 defect types: Open Circuit, Short Circuit, Mouse Bite, Spur, Spurious Copper, Missing Hole.
+- The result shows the annotated image, detection list with confidence scores, and a short summary, with options to download the image and a PDF report.
+- Every inspection is logged at `GET /history`. By default it goes to a local file; if `MONGODB_URI` is set, it is stored in MongoDB instead.
 
-## Tech stack
+## What I used
 
-- **Frontend:** React + Vite, Axios, react-webcam, jsPDF
-- **Backend:** Node.js, Express, MongoDB (optional), ONNX Runtime Node, OpenCV.js (WASM), Sharp
-- **Model:** fine-tuned YOLOv8n (~0.89 mAP50 on the PCB Defects dataset), exported to `best.onnx` for fast CPU inference with no Python runtime needed
+- **Frontend:** React, Vite, Axios, react-webcam, jsPDF
+- **Backend:** Node.js, Express, ONNX Runtime (Node), OpenCV.js (WASM), Sharp, Mongoose (optional)
+- **Model:** fine-tuned YOLOv8n (~0.89 mAP50), exported to `best.onnx` so the entire app runs on Node without Python at runtime
 
-## Project structure
+## Project layout
 
 ```
 backend/
@@ -34,16 +35,17 @@ backend/
     app.js               middleware, routes, startup
     config.js            paths, CORS origins, defect classes
     routes/              /predict, /reference, /inspect/hybrid, /history, /health
-    services/            ONNX inference, NMS/annotation, ORB alignment, SSIM diff, hybrid verdict, history
+    services/            ONNX inference, NMS/annotation, ORB alignment, SSIM diff,
+                         hybrid verdict, history
     util/                Sharp + OpenCV.js image helpers, upload validation
   models/best.onnx       exported YOLOv8n model
   package.json
 frontend/                React + Vite UI
-samples/                 sample PCB images for testing
+samples/                 sample PCB images to try
 screenshots/             UI screenshots shown above
 ```
 
-## Run locally
+## Run it locally
 
 ```bash
 cd backend && npm install && npm start
@@ -53,7 +55,7 @@ cd backend && npm install && npm start
 cd frontend && npm install && npm run dev
 ```
 
-Open `http://localhost:5173`. The API runs on `http://localhost:8000` — no Python or MongoDB setup is required. To persist inspection history in MongoDB instead of the local log, set `MONGODB_URI` before starting the backend.
+Then open `http://localhost:5173`. The API runs on `http://localhost:8000`. No Python or MongoDB setup is needed — `samples/` has two board images you can test with.
 
 ## Author
 
