@@ -4,9 +4,12 @@ AI-powered PCB quality inspection. Upload a board photo (or capture one with the
 
 ## Screenshots
 
-| Home | Detection results |
-|---|---|
-| ![Home](screenshots/dashboard-home.png) | ![Detection results](screenshots/detection-results.png) |
+| Home | 
+|---|
+| ![Home](screenshots/dashboard-home.png) | 
+| Detection results |
+|---|
+| ![Detection results](screenshots/detection-results.png) |
 
 ## What it does
 
